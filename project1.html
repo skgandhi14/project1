@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> SEARCH HERE </title>
+  <style>
+    body{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 120vh;
+      margin: 5;
+      background: #ff0000;
+      font-family: system-ui,Roboto,san-serif;
+      }
+    .search {
+      background: #2ff;
+      padding: 25px 30px;
+      border-radius: 9px;
+      box-shadow: 5px 5px 15px rgba(0.1,0.1,0.1,0.1);
+      }
+    .search  form {
+      display: flex;
+      align-items: center;
+      }
+    .search input[type="text"] {
+    flex: 2;
+    padding: 15px 20px;
+    font-size: 18px;
+    border: 5px solid #0f2bde;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    }
+    .search input[type="text"]:focus {
+      border-color: #000000;
+    }
+    .search button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    background: #ff6200;
+    color: rgb(58, 212, 212);
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+    transition: background 0.3s ease;
+    }
+    .search button:hover {
+    background: #f96705;
+    } 
+  </style>
+</head>
+
+<body>
+  <div class="search">
+    <form id="youtubeSearchForm">
+      <input type="text" id="searchInput" placeholder="Search Here..." required>
+      <button type="Search">Go</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById('youtubeSearchForm').onsubmit = function(ele) {
+      ele.preventDefault();
+      const query = encodeURIComponent(
+        document.getElementById('searchInput').value.trim()
+        );
+        if (query) {
+      window.location.href = `https://www.youtube.com/results?search_query=${query}`;
+    }
+      };
+  </script>
+</body>
+</html>
